@@ -46,16 +46,16 @@ function researchOverview() {
 
     ${section('02 / CATEGORY INTELLIGENCE','Komposisi jenis bencana','Kontribusi kategori utama menjelaskan ruang lingkup target pemodelan.','historical')}
     <div class="grid">
-      ${panel('KOMPOSISI NASIONAL','Distribusi kategori historis',`${types.length} kategori · proporsi terhadap ${fmt(o.total)} kejadian nasional.','ov-composition',source)}
+      ${panel('KOMPOSISI NASIONAL','Distribusi kategori historis',`${types.length} kategori · proporsi terhadap ${fmt(o.total)} kejadian nasional.`,'ov-composition',source)}
       <article class="card chart-card"><span class="badge teal">KONTRIBUSI KATEGORI</span><h3>Dominasi ${esc(types[0].name)}</h3><p>Tiga kategori terbesar mencakup ${fmt(o.top_three_share)}% dari frekuensi historis.</p>
-        <div class="composition-strip">${types.map((r,i)=`<span style="width:${r.share}%;background:${palette[i%palette.length]}" title="${esc(r.name)}: ${fmt(r.share)}%"></span>`).join('')}</div>
-        <div class="category-legend">${types.map((r,i)=`<div><span><i style="background:${palette[i%palette.length]}"></i>${esc(r.name)}</span><strong>${fmt(r.share)}%</strong></div>`).join('')}</div>
+        <div class="composition-strip">${types.map((r,i)=>`<span style="width:${r.share}%;background:${palette[i%palette.length]}" title="${esc(r.name)}: ${fmt(r.share)}%"></span>`).join('')}</div>
+        <div class="category-legend">${types.map((r,i)=>`<div><span><i style="background:${palette[i%palette.length]}"></i>${esc(r.name)}</span><strong>${fmt(r.share)}%</strong></div>`).join('')}</div>
         <div class="chart-source">${types.slice(0,3).map(r=>esc(r.name)).join(', ')} mendominasi jumlah tercatat. ${source}.</div>
       </article>
     </div>
 
     ${section('03 / SPATIAL INTELLIGENCE','Distribusi frekuensi menurut provinsi','Agregat wilayah 2010–2025 · semua kategori · frekuensi tercatat, bukan risiko.','spatial')}
-    <div class="stat-strip">${mini('Agregat wilayah',fmt(o.province_total),'Tidak dipaksakan sama dengan agregat nasional')}${mini('Label wilayah sumber',top.length,'Jumlah label wilayah yang terdapat dalam data historis 2010–2025. Tidak merepresentasikan 39 provinsi administratif yang telah disetarakan antarperiode.')}${mini('Peringkat pertama',esc(top[0].name),`${fmt(top[0].value)} kejadian aggregat provinsi`)}${mini('Status geometri',(D.geojson_candidate && D.geojson_candidate.features) ? 'Tersedia (kandidat)' : 'Dikecualikan','Geometri kandidat provinsi tersedia sebagai lapisan referensi internal. Provenance eksternal, CRS tingkat file, lisensi, dan kesetaraan batas administratif belum sepenuhnya terverifikasi. GeoJSON kabupaten dikarantina. Jika peta Neo menggunakan titik referensi provinsi, titik tersebut bukan koordinat kejadian individual maupun poligon batas administratif yang telah terverifikasi. Pertahankan atribusi OpenStreetMap pada basemap apabila digunakan. Jangan menyatakan sumber geometri telah layak publikasi.')}</div>
+    <div class="stat-strip">${mini('Agregat wilayah',fmt(o.province_total),'Tidak dipaksakan sama dengan agregat nasional')}${mini('Label wilayah sumber',top.length,'Jumlah label wilayah yang terdapat dalam data historis 2010–2025. Tidak merepresentasikan 39 provinsi administratif yang telah disetarakan antarperiode.')}${mini('Peringkat pertama',esc(top[0].name),`${fmt(top[0].value)} kejadian agregat provinsi`)}${mini('Status geometri',(D.geojson_candidate && D.geojson_candidate.features) ? 'Tersedia (kandidat)' : 'Dikecualikan','Geometri kandidat provinsi tersedia sebagai lapisan referensi internal. Provenance eksternal, CRS tingkat file, lisensi, dan kesetaraan batas administratif belum sepenuhnya terverifikasi. GeoJSON kabupaten dikarantina. Jika peta Neo menggunakan titik referensi provinsi, titik tersebut bukan koordinat kejadian individual maupun poligon batas administratif yang telah terverifikasi. Pertahankan atribusi OpenStreetMap pada basemap apabila digunakan. Jangan menyatakan sumber geometri telah layak publikasi.')}</div>
     <div class="grid overview-pair">
       ${panel('PETA REFERENSI PROVINSI','Sebaran geografis kejadian','Ukuran titik menunjukkan frekuensi. Hover memuat periode dan jumlah tahun teramati.','ov-map',spatialSource+' · koordinat referensi provinsi, bukan lokasi kejadian',true)}
       ${panel('PERINGKAT WILAYAH','10 provinsi dengan agregat tertinggi','Peringkat berdasarkan jumlah tercatat; cakupan administrasi historis belum disetarakan.','ov-provinces',spatialSource,true)}
@@ -66,13 +66,13 @@ function researchOverview() {
     ${section('04 / MONTHLY PUBLICATIONS','Statistik Publikasi Bulanan BNPB','34 edisi 2024–2026 · kandidat publikasi terpisah dari rekap tahunan.','monthly')}
     <div class="grid overview-pair">
       ${panel('PUBLIKASI BULANAN','Kandidat kejadian 2024–2026','Frekuensi bulanan dari buletin asli; November–Desember 2026 belum tersedia.','ov-monthly','Sumber: monthly_candidates_v2.csv · kandidat publikasi, bukan rekap tahunan definitif',true)}
-      <article class="card chart-card"><span class="badge amber">STATUS AUDIT</span><h3>29 kandidat menunggu audit lanjutan</h3><p>Empat kandidat telah direkonsiliasi secara internal; satu periode mengandung konflik.</p><div class="stat-strip">${mini('Total periode',fmt((D.monthly||[]).length),'2024–2026')}${mini('Rekonsiliasi internal','4','Belum tentu validasi eksternal')}${mini('Konflik periode','1','Juli 2026')}${mini('Rekonsiliasi tahunan','3/3','Belum setara')}</div><p>Rekap tahunan 2024 dan 2025 berbeda lebih dari 40% dari penjumlahan kandidat bulanan. Statistik bulanan tidak digunakan sebagai input model tahunan.</a></article>
+      <article class="card chart-card"><span class="badge amber">STATUS AUDIT</span><h3>29 kandidat menunggu audit lanjutan</h3><p>Empat kandidat telah direkonsiliasi secara internal; satu periode mengandung konflik.</p><div class="stat-strip">${mini('Total periode',fmt((D.monthly||[]).length),'2024–2026')}${mini('Rekonsiliasi internal','4','Belum tentu validasi eksternal')}${mini('Konflik periode','1','Juli 2026')}${mini('Rekonsiliasi tahunan','3/3','Belum setara')}</div><p>Rekap tahunan 2024 dan 2025 berbeda lebih dari 40% dari penjumlahan kandidat bulanan. Statistik bulanan tidak digunakan sebagai input model tahunan.</p><a href="#monthly">Buka Monthly Trends →</a></article>
     </div>
     <div class="interpretation"><strong>Kandidat bulanan bukan rincian lengkap rekap tahunan.</strong> Selisih 2024 (40,78%) dan 2025 (41,23%) masih berstatus <em>NOT_RECONCILED</em>. Halaman Monthly Trends menampilkan konflik versi, status audit, dan sensitivitas Juli 2026 secara terpisah.</div>
 
     ${section('05 / IMPACT INTELLIGENCE','Dampak bencana yang tercatat','Pilih satu indikator dan tahun; satuan manusia dan infrastruktur tetap terpisah.','impact')}
     <article class="card chart-card"><span class="badge teal">INDIKATOR DAMPAK NASIONAL</span><div class="overview-toolbar"><label>Indikator<select id="ov-impact-metric">${impactMetrics.map(m=>`<option value="${esc(m)}" ${m===impactDefault?'selected':''}>${esc(impactNames[m]||m.replaceAll('_',' '))}</option>`).join('')}</select></label>${select('ov-impact-year','Tahun',impactYears,impactYears.includes(2025)?2025:impactYears.at(-1))}</div><div id="ov-impact-meta" class="impact-meta" aria-live="polite"></div><div id="ov-impact" class="chart" role="img" aria-label="Distribusi dampak menurut jenis bencana"></div><div class="chart-source" id="ov-impact-source"></div></article>
-    <div class="interpretation">Nilai kosong tidak dianggap nol; jumlah yang ditampilkan adalah subtotal nilai teramati. Indikator korba, rumah, dan fasilitas tidak dijumlahkan. Terdampak dan mengungsi tidak digabung menjadi jumlah individu unik.</div>
+    <div class="interpretation">Nilai kosong tidak dianggap nol; jumlah yang ditampilkan adalah subtotal nilai teramati. Indikator korban, rumah, dan fasilitas tidak dijumlahkan. Terdampak dan mengungsi tidak digabung menjadi jumlah individu unik.</div>
 
     ${section('06 / PREDICTIVE INTELLIGENCE','Proyeksi hidrometeorologi nasional 2026','Pemilihan model berdasarkan evaluasi kronologis pada data tahunan.','forecast')}
     <div class="model-summary"><span class="badge amber">ESTIMASI TITIK · HORIZON SATU TAHUN</span><h2 style="margin-top:12px"><strong>${fmt(Math.round(o.projection.prediction))} kejadian</strong> — ${esc(best.model)}</h2><p>${years.length} observasi tahunan · ${D.metrics.length} metode pembanding · ${o.folds} fold validasi · holdout 2025 · refit 2010–2025.</p></div>
@@ -81,7 +81,7 @@ function researchOverview() {
       ${panel('HISTORIS → PROYEKSI','Historis dan estimasi tahun penuh','Target hidrometeorologi nasional; titik proyeksi bukan realisasi.','ov-forecast',source+' · model refit 2010–2025')}
       ${panel('EVALUASI MODEL','Perbandingan MAE tiga model','MAE lebih rendah menunjukkan kesalahan absolut rata-rata lebih kecil.','ov-mae',forecastSource)}
       ${panel('ESTIMASI KANDIDAT','Proyeksi tahun penuh tiga metode','Semua estimasi memiliki target dan horizon yang sama.','ov-predictions','Sumber: hasil refit tiga metode pada 2010–2025 · kejadian hidrometeorologi')}
-      <article class="card"><span class="badge amber">INTERPRETASI HASIL MODEL</span><h3>Terbaik di antara kandidat, dengan keunggulan terbatas</h3><p>${esc(best.model)} dipilih karena MAE terkecil pada ${o.folds} target validasi. Penurunan terhadap Naive sebesar ${fmt(o.improvement)}% menunjukkan perbaikan relatif yang terbatas.</p><div class="interpretation">WAPE ${fmt(best.WAPE)}% adalah ukuran galat, bukan klaim akurasi. MAE tidak dinyatakan sebagai batas ± ketidakpastian. Penelitian belum membentuk interval prediksi formal.</p><p>Proyeksi ini berskala nasional dan tidak memprediksi lokasi, waktu, ataupun bahaya kejadian individu.</p><a href="#forecast">Lihat evaluasi holdout dan seluruh fold →</a></article>
+      <article class="card"><span class="badge amber">INTERPRETASI HASIL MODEL</span><h3>Terbaik di antara kandidat, dengan keunggulan terbatas</h3><p>${esc(best.model)} dipilih karena MAE terkecil pada ${o.folds} target validasi. Penurunan terhadap Naive sebesar ${fmt(o.improvement)}% menunjukkan perbaikan relatif yang terbatas.</p><div class="interpretation">WAPE ${fmt(best.WAPE)}% adalah ukuran galat, bukan klaim akurasi. MAE tidak dinyatakan sebagai batas ± ketidakpastian. Penelitian belum membentuk interval prediksi formal.</div><p>Proyeksi ini berskala nasional dan tidak memprediksi lokasi, waktu, ataupun bahaya kejadian individu.</p><a href="#forecast">Lihat evaluasi holdout dan seluruh fold →</a></article>
     </div>
 
     ${section('07 / PROVISIONAL SNAPSHOT','Actual 2026 — BencanaLens Indonesia','Halaman Actual 2026 menyajikan eksplorasi catatan aktual sementara bencana di Indonesia berdasarkan snapshot 1 Januari–12 November 2026.','actual')}
@@ -113,7 +113,7 @@ function researchOverview() {
   plot('ov-composition',[{...pie(types),marker:{colors:palette},textinfo:'none',sort:false}],{margin:{l:10,r:10,t:15,b:80},legend:{font:{size:10},orientation:'h',y:-.05},annotations:[{text:`<b>${fmt(o.total)}</b><br>Kejadian`,showarrow:false,x:.5,y:.5,font:{size:17}}]});
   plot('ov-provinces',[horizontal(top.slice(0,10),palette[0])],{margin:{l:145,r:15,t:10,b:45}});
   const mapped=top.filter(r=>Number.isFinite(r.latitude)&&Number.isFinite(r.longitude));
-  const mapTrace={lat:mapped.map(r=>r.latitude),lon:mapped.map(r=>r.longitude),text:mapped.map(r=>`${r.name}<br>${fmt(r.value)} kejadian<br>${r.observed_years} tahun teramati · ${r.start}–${r.end}<br>${r.matching}`,hovertemplate:'%{text}<extra></extra>',marker:{size:mapped.map(r=>8+27*Math.sqrt(r.value/top[0].value)),color:palette[0],opacity:.75},showlegend:false};
+  const mapTrace={lat:mapped.map(r=>r.latitude),lon:mapped.map(r=>r.longitude),text:mapped.map(r=>`${r.name}<br>${fmt(r.value)} kejadian<br>${r.observed_years} tahun teramati · ${r.start}–${r.end}<br>${r.matching}`),hovertemplate:'%{text}<extra></extra>',marker:{size:mapped.map(r=>8+27*Math.sqrt(r.value/top[0].value)),color:palette[0],opacity:.75},showlegend:false};
   const mapOffline=()=>{Plotly.purge('ov-map');plot('ov-map',[{...mapTrace,type:'scatter',mode:'markers',x:mapTrace.lon,y:mapTrace.lat}],{margin:{l:45,r:15,t:15,b:45},xaxis:{title:'Bujur (°)',range:[94,142],gridcolor:theme.getPropertyValue('--line')},yaxis:{title:'Lintang (°)',range:[-12,8],gridcolor:theme.getPropertyValue('--line')},annotations:[{xref:'paper',yref:'paper',x:0,y:1.12,text:'Koordinat referensi · tanpa basemap',showarrow:false,font:{size:10}}]});$('ov-offline-map').textContent='Koordinat offline ditampilkan';};
   plot('ov-map',[{...mapTrace,type:'scattermap'}],{map:{style:'open-street-map',center:{lat:-2,lon:118},zoom:3.1},margin:{l:0,r:0,t:0,b:0}}).catch(()=>{if($('ov-map'))mapOffline();});
   $('ov-offline-map').onclick=mapOffline;
@@ -139,5 +139,30 @@ function researchOverview() {
   plot('ov-actual-type',[{...pie(actualTypes),marker:{colors:palette},textinfo:'none'}],{margin:{l:10,r:10,t:10,b:75},legend:{font:{size:10},orientation:'h',y:-.05}});
   const monthlyRows=D.monthly||[];
   const monthlySeries=year=>months.map((_,i)=>{const row=monthlyRows.find(r=>r.year===year&&r.month===i+1);return row?row.total_candidate:null});
-  plot('ov-monthly',[2024,2025,2026].map((year,i)=>({...line(months,monthlySeries(year),String(year),palette[i])}),{margin:{l:50,r:15,t:25,b:55},yaxis:{gridcolor:theme.getPropertyValue('--line'),rangemode:'tozero'},hovermode:'x unified',annotations:monthlyRows.some(r=>r.year===2026&&r.month===7)?[{x:'Jul',y:monthlySeries(2026)[6],text:'Konflik Juli 2026',showarrow:true,arrowcolor:palette[1],ax:0,ay:-35,font:{size:10},bgcolor:theme.getPropertyValue('--panel')}]:[]});
+  plot('ov-monthly',[2024,2025,2026].map((year,i)=>({...line(months,monthlySeries(year),String(year),palette[i]),connectgaps:false})),{margin:{l:50,r:15,t:25,b:55},yaxis:{gridcolor:theme.getPropertyValue('--line'),rangemode:'tozero'},hovermode:'x unified',annotations:monthlyRows.some(r=>r.year===2026&&r.month===7)?[{x:'Jul',y:monthlySeries(2026)[6],text:'Konflik Juli 2026',showarrow:true,arrowcolor:palette[1],ax:0,ay:-35,font:{size:10},bgcolor:theme.getPropertyValue('--panel')}]:[]});
 }
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const collapse=document.getElementById('collapse');
+  function syncRail(){
+    const collapsed=document.body.classList.contains('rail');
+    collapse.textContent=collapsed?'»':'«';
+    collapse.setAttribute('aria-expanded',String(!collapsed));
+    collapse.setAttribute('aria-label',collapsed?'Lebarkan navigasi':'Ciutkan navigasi');
+  }
+  try{document.body.classList.toggle('rail',localStorage.getItem('bl-rail')==='true');}catch{}
+  syncRail();
+  collapse.addEventListener('click',()=>{
+    document.body.classList.toggle('rail');syncRail();
+    try{localStorage.setItem('bl-rail',String(document.body.classList.contains('rail')));}catch{}
+  });
+  // Resizes existing charts for sidebar transitions as well as viewport changes.
+  let resizeFrame;
+  const observer=new ResizeObserver(()=>{
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>document.querySelectorAll('.chart').forEach(el=>{if(el.data)Plotly.Plots.resize(el);}));
+  });
+  observer.observe(document.getElementById('main'));
+  document.getElementById('menu').addEventListener('click',()=>document.getElementById('menu').setAttribute('aria-expanded',String(document.getElementById('sidebar').classList.contains('open'))));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.getElementById('sidebar').classList.remove('open');document.getElementById('menu').setAttribute('aria-expanded','false');}});
+});
