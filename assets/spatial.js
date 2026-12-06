@@ -457,7 +457,7 @@ function researchSpatial() {
     $('sp-anim-desc').textContent = `Distribusi frekuensi provinsi pada ${yr}. Skala warna konsisten dengan maksimum historis ${num(max)}.`;
     $('sp-anim-stats').innerHTML = [
       mini('Agregat provinsi', num(total), 'Tahun terpilih'),
-      mini('Provinsi tercatat', arr.length, 'Baris tersedia'),
+      mini('Label wilayah sumber', arr.length, 'Jumlah label wilayah yang terdapat dalam data historis 2010–2025. Tidak merepresentasikan 39 provinsi administratif yang telah disetarakan antarperiode.'),
       mini('Wilayah tertinggi', provName(arr[0] ? arr[0].name : '—'), num(arr[0] ? arr[0].value : 0) + ' kejadian'),
       mini('Peringkat 1', provName(arr[0] ? arr[0].name : '—'), 'Bukan klaim risiko')
     ].join('');
