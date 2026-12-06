@@ -1,4 +1,4 @@
-﻿# BencanaLens Indonesia — Neo Web Application
+﻿# BencanaLens Indonesia — Web Application
 
 Dashboard statis BencanaLens Neo untuk deployment publik. Seluruh visualisasi, Plotly, logo, dan bundle data publik dimuat lokal dari `assets/`.
 
