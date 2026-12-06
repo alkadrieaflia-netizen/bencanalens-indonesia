@@ -1,0 +1,4 @@
+year,model,prediction,selected,status
+2026,Naive Forecast,4691.0,False,PROYEKSI_TAHUN_PENUH
+2026,SMA(3),4501.666666666667,False,PROYEKSI_TAHUN_PENUH
+2026,Regresi Linear Tren,5182.825000000001,True,PROYEKSI_TAHUN_PENUH

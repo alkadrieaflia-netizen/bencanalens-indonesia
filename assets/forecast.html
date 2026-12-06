@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BencanaLens Indonesia — Forecasting</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+
+<a class="skip-link" href="#main">Langsung ke konten utama</a>
+<aside id="sidebar">
+<div class="brand"><img src="assets/logo.png" alt="Logo BencanaLens"><div class="brand-detail"><b>Bencana<span>Lens</span></b><small>INDONESIA · GEO-INTEL</small></div></div>
+<button id="collapse" aria-label="Ciutkan navigasi" aria-expanded="true" title="Ciutkan / lebarkan navigasi">«</button>
+<div class="navlabel">ANALYTICS WORKSPACE</div><nav id="nav" aria-label="Modul analisis"></nav>
+<div class="foot"><span class="avatar">BL</span><div class="dock-label"><b>Research workspace</b><small>BNPB · Historis 2010–2025</small><small>Aktual 2026 belum final</small></div></div>
+</aside>
+<div id="shell"><header class="appbar"><button id="menu" aria-label="Buka menu" aria-expanded="false">☰</button><div class="app-title"><b>BencanaLens Indonesia</b><small id="crumb"> / Forecasting</small></div><span class="research-status">● Research dashboard</span><div class="actions"><span class="scope">◎ Nasional</span><button id="theme" aria-label="Ganti tema">☀ Tema terang</button><a id="logout" href="/logout">Keluar</a></div></header>
+<main id="main" tabindex="-1">
+
+<section class="hero"><div class="eyebrow">BENCANALENS / FORECASTING</div><h1>Forecasting — BencanaLens Indonesia</h1><p>Halaman ini merupakan inti analisis prediktif dalam penelitian BencanaLens Indonesia. Berbeda dengan Historical Analysis, Monthly Trends, Spatial Analysis, dan Impact Analysis yang berfokus pada eksplorasi data, halaman ini menunjukkan bagaimana data historis digunakan untuk menghasilkan estimasi frekuensi bencana hidrometeorologi nasional tahun 2026.</p></section>
+
+<div class="kpis">
+<div class="card kpi"><div class="tag">MODEL TERPILIH</div><div class="value">Tren</div><b>Regresi Linear</b><p>MAE & RMSE terendah</p></div>
+<div class="card kpi"><div class="tag">WALK-FORWARD</div><div class="value">1.012,85</div><b>MAE (kejadian)</b><p>9 target tahun</p></div>
+<div class="card kpi"><div class="tag">HOLDOUT 2025</div><div class="value">321,22</div><b>Galat absolut</b><p>Aktual 4.691 kejadian</p></div>
+<div class="card kpi" style="--accent: var(--amber)"><div class="tag">PROYEKSI 2026</div><div class="value">5.183</div><b>Estimasi satu tahun penuh</b><p>Bukan aktual, informasi eksploratif</p></div>
+</div>
+
+<section id="scope" class="card full"><div class="panelhead"><h2>1. Cakupan dan karakteristik data pemodelan</h2></div>
+<p>Berdasarkan Subbab 3.9 BAB III terbaru, model dibentuk menggunakan deret waktu frekuensi hidrometeorologi nasional tahunan.</p>
+<table><tbody>
+<tr><th>Sumber</th><td>Data historis BNPB hasil pengolahan</td></tr>
+<tr><th>Periode historis</th><td>2010–2025</td></tr>
+<tr><th>Jumlah observasi tahunan</th><td>16</td></tr>
+<tr><th>Frekuensi historis hidrometeorologi</th><td>49.765 kejadian</td></tr>
+<tr><th>Resolusi temporal</th><td>Tahunan</td></tr>
+<tr><th>Resolusi spasial</th><td>Nasional</td></tr>
+<tr><th>Variabel target</th><td>Frekuensi kejadian hidrometeorologi</td></tr>
+<tr><th>Deret pengembangan</th><td>2010–2024</td></tr>
+<tr><th>Target walk-forward</th><td>2016–2024</td></tr>
+<tr><th>Holdout</th><td>2025</td></tr>
+<tr><th>Periode refit</th><td>2010–2025</td></tr>
+<tr><th>Horizon proyeksi</th><td>Satu tahun, yaitu 2026</td></tr>
+<tr><th>Metode</th><td>Naive Forecast, SMA(3), Regresi Linear Tren</td></tr>
+</tbody></table>
+<p>Enam kategori yang membentuk target pemodelan: banjir, cuaca ekstrem, tanah longsor, kebakaran hutan dan lahan, kekeringan, serta gelombang pasang dan abrasi.</p>
+</section>
+
+<section id="kpi" class="card full"><div class="panelhead"><h2>2. Indikator utama forecasting (KPI)</h2></div>
+<p>Proyeksi hidrometeorologi 2026</p>
+<p># <strong>5.183</strong> Estimasi titik nasional tahun penuh</p>
+<p><strong>Model terpilih</strong> # Regresi Linear Tren</p>
+<p><strong>MAE terendah pada walk-forward</strong> # 1.012,85 Kejadian per tahun target</p>
+<p><strong>RMSE</strong> # 1.072,61 Kejadian per tahun target</p>
+<p><strong>WAPE</strong> # 26,39% Galat absolut relatif terhadap aktual</p>
+<p><strong>Bias</strong> # −343,78 Kecenderungan prediksi di bawah aktual</p>
+<p><strong>Perbaikan MAE terhadap Naive</strong> # 2,48% Keunggulan relatif pada sampel evaluasi</p>
+</section>
+
+<section id="historical" class="card full"><div class="panelhead"><h2>3. Deret waktu yang digunakan sebagai target pemodelan</h2></div>
+<p>Sebelum menampilkan hasil prediksi, pengguna perlu mengetahui bentuk data yang menjadi dasar pemodelan.</p>
+<p><strong>Deret historis hidrometeorologi nasional</strong> 2010–2025 · 16 observasi tahunan</p>
+<p>Frekuensi tertinggi # 5.377 # 2021</p>
+<p>Frekuensi terendah # 1.603 # 2011</p>
+<p>Rata-rata tahunan # 3.110,31</p>
+<p>Aktual terakhir # 4.691 # 2025</p>
+<p><strong>Interpretasi analitik</strong>: Deret historis memperlihatkan kecenderungan peningkatan jangka panjang, tetapi disertai fluktuasi besar terutama pada 2022–2025. Karakteristik tersebut menjelaskan pentingnya membandingkan metode berbasis observasi terakhir, pemulusan rata-rata, dan tren linear. Jumlah observasi yang hanya 16 juga menjadi alasan untuk mempertahankan model sederhana.</p>
+<p><strong>Grafik:</strong> Historical line chart menampilkan deret historis 2010–2025 dengan garis tren refit dan proyeksi 2026.</p>
+</section>
+
+<section id="validation-scheme" class="card full"><div class="panelhead"><h2>4. Skema pembagian data dan validasi temporal</h2></div>
+<p>Bagian ini wajib tersedia agar pengguna memahami bahwa model tidak dipilih berdasarkan data masa depan.</p>
+<p><strong>Skema pengembangan dan evaluasi model</strong></p>
+<table><thead><tr><th>Tahapan</th><th>Periode</th><th>Fungsi</th></tr></thead><tbody>
+<tr><td>Pelatihan awal</td><td>2010–2015</td><td>Membentuk model untuk target pertama</td></tr>
+<tr><td>Walk-forward</td><td>2016–2024</td><td>Membandingkan ketiga model</td></tr>
+<tr><td>Pemilihan model</td><td>Setelah evaluasi 2024</td><td>Berdasarkan MAE, kemudian RMSE jika seri</td></tr>
+<tr><td>Holdout</td><td>2025</td><td>Pemeriksaan tambahan di luar seleksi</td></tr>
+<tr><td>Refit</td><td>2010–2025</td><td>Mengestimasi ulang model terpilih</td></tr>
+<tr><td>Proyeksi</td><td>2026</td><td>Menghasilkan estimasi tahun penuh</td></tr>
+</tbody></table>
+<p>Pemisahan kronologis ini mencegah penggunaan observasi tahun target pada pelatihan fold yang bersangkutan. Namun, evaluasi bersifat retrospektif terhadap snapshot data historis yang tersedia.</p>
+</section>
+
+<section id="model-info" class="card full"><div class="panelhead"><h2>5. Penjelasan tiga model peramalan</h2></div>
+<p>Halaman Forecasting perlu memberikan penjelasan mengenai karakteristik masing-masing metode agar pemilihan model dapat dipahami secara akademik.</p>
+<h3>Naive Forecast</h3>
+<p>Menggunakan frekuensi tahun terakhir sebagai estimasi tahun berikutnya. formulasi: $\hat{y}_{t+1}=y_t$. Berfungsi sebagai baseline pembanding. Sederhana, tetapi sensitif terhadap fluktuasi tahun terakhir.</p>
+<h3>Simple Moving Average — SMA(3)</h3>
+<p>Menggunakan rata-rata tiga observasi tahunan terakhir. formulasi: $\hat{y}_{t+1}=\frac{y_t+y_{t-1}+y_{t-2}}{3}$. Mengurangi pengaruh fluktuasi jangka pendek, tetapi dapat tertinggal ketika terjadi perubahan tren. Jumlah SMA tiga tahun merupakan konfigurasi yang ditetapkan dalam penelitian, bukan hasil optimasi hiperparameter.</p>
+<h3>Regresi Linear Tren</h3>
+<p>Mengestimasi kecenderungan frekuensi menggunakan indeks waktu sebagai variabel prediktor. formulasi: $\hat{y}_t=\beta_0+\beta_1t$. Mampu menangkap kecenderungan jangka panjang, tetapi memiliki keterbatasan dalam menangkap perubahan nonlinier dan fluktuasi ekstrem.</p>
+</section>
+
+<section id="walk-forward" class="card full"><div class="panelhead"><h2>6. Walk-Forward Validation Explorer</h2></div>
+<p>Pengguna harus dapat memilih tahun target dan melihat periode pelatihan, frekuensi aktual, prediksi masing-masing model, serta kesalahan prediksinya.</p>
+<p>Tahun target: <strong>2024</strong></p>
+<p>Periode pelatihan: <strong>2010–2023</strong> (14 observasi)</p>
+<p>Frekuensi aktual: # 3.449</p>
+<p>Naive Forecast: # 5.365, Galat: 1.916 kejadian</p>
+<p>SMA(3): # 4.752,33, Galat: 1.303,33 kejadian</p>
+<p>Regresi Linear Tren: # 5.179,52, Galat: 1.730,52 kejadian</p>
+<p><strong>Model dengan galat absolut terkecil pada fold ini</strong>: SMA(3) — 1.303,33 kejadian</p>
+<p><em>Fitur ini memperlihatkan mekanisme expanding window secara interaktif tanpa mengubah hasil evaluasi yang sudah dihasilkan oleh notebook penelitian.</em></p>
+</section>
+
+<section id="performance" class="card full"><div class="panelhead"><h2>7. Perbandingan kinerja ketiga model</h2></div>
+<p>Seluruh model dibandingkan menggunakan tahun target evaluasi yang sama, yaitu 2016–2024.</p>
+<table><thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>Bias</th><th>WAPE</th></tr></thead><tbody>
+<tr><td>Regresi Linear Tren</td><td><strong>1.012,85</strong></td><td><strong>1.072,61</strong></td><td>−343,78</td><td><strong>26,39%</strong></td></tr>
+<tr><td>Naive Forecast</td><td>1.038,56</td><td>1.201,17</td><td>−199,00</td><td>27,06%</td></tr>
+<tr><td>SMA(3)</td><td>1.050,93</td><td>1.084,78</td><td>−521,81</td><td>27,38%</td></tr>
+</tbody></table>
+<p><strong>Perbandingan MAE dan RMSE</strong>: Semakin rendah MAE dan RMSE, semakin kecil galat menurut metrik tersebut.</p>
+<p><strong>Perbandingan WAPE</strong>: Regresi Linear Tren 26,39%, Naive Forecast 27,06%, SMA(3) 27,38%</p>
+<p><strong>Interpretasi kritis</strong>: Regresi Linear Tren menghasilkan MAE, RMSE, dan WAPE terkecil. Namun, Naive Forecast memiliki nilai Bias yang paling mendekati nol. Hal tersebut menunjukkan bahwa model terpilih tidak unggul pada seluruh aspek evaluasi. Pemilihannya tetap tepat berdasarkan aturan penelitian karena MAE merupakan kriteria utama. Perbedaan satuan juga harus diperhatikan: WAPE sebaiknya tidak digabungkan dengan MAE dan RMSE pada satu sumbu numerik.</p>
+</section>
+
+<section id="metrics-info" class="card full"><div class="panelhead"><h2>8. Penjelasan metrik evaluasi</h2></div>
+<p>Pengguna sebaiknya dapat membuka informasi mengenai arti setiap metrik dan cara membacanya.</p>
+<table><thead><tr><th>Metrik</th><th>Fungsi</th><th>Interpretasi hasil model terpilih</th></tr></thead><tbody>
+<tr><td>MAE</td><td>Rata-rata galat absolut</td><td>Deviasi absolut rata-rata sekitar 1.013 kejadian</td></tr>
+<tr><td>RMSE</td><td>Galat dengan penalti lebih besar terhadap deviasi ekstrem</td><td>Besaran RMSE sekitar 1.073 kejadian</td></tr>
+<tr><td>Bias</td><td>Rata-rata galat bertanda</td><td>Prediksi cenderung berada di bawah aktual</td></tr>
+<tr><td>WAPE</td><td>Total galat absolut relatif terhadap total aktual</td><td>Galat relatif sebesar 26,39%</td></tr>
+</tbody></table>
+<p>Persamaan yang digunakan sesuai BAB III: Mean Absolute Error MAE=\frac{1}{n}\sum_{i=1}^{n}|\hat y_i-y_i|, Root Mean Squared Error RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(\hat y_i-y_i)^2}, Bias=\frac{1}{n}\sum_{i=1}^{n}(\hat y_i-y_i), Weighted Absolute Percentage Error WAPE=\frac{\sum_{i=1}^{n}|\hat y_i-y_i|} {\sum_{i=1}^{n}|y_i|}\times100\%</p>
+</section>
+
+<section id="actual-vs-predicted" class="card full"><div class="panelhead"><h2>9. Analisis aktual versus prediksi walk-forward</h2></div>
+<p>Grafik aktual versus prediksi merupakan visualisasi wajib untuk memperlihatkan kemampuan masing-masing model dalam mengikuti perkembangan frekuensi kejadian.</p>
+<p><strong>Aktual versus prediksi walk-forward</strong>: Regresi Linear Tren, Actual vs Prediksi, Prediksi setiap tahun dibentuk hanya menggunakan observasi tahun-tahun sebelumnya.</p>
+<p><strong>Temuan analitik</strong>: Seluruh model mengalami kesulitan dalam mengikuti perubahan frekuensi historis, terutama ketika terjadi pembalikan arah tren. Pada 2022 dan 2024, ketiga model menghasilkan prediksi yang lebih tinggi daripada aktual. Sebaliknya, pada 2023 ketiga model menghasilkan prediksi di bawah aktual. Pola tersebut menunjukkan keterbatasan metode sederhana ketika menghadapi perubahan tahunan yang besar.</p>
+</section>
+
+<section id="signed-error" class="card full"><div class="panelhead"><h2>10. Analisis galat bertanda</h2></div>
+<p>Galat bertanda diperlukan untuk memahami arah kesalahan prediksi. formulasi: $e_t=\hat y_t-y_t$</p>
+<p><strong>Galat prediksi Regresi Linear Tren</strong>: Walk-forward 2016–2024 · Prediksi dikurangi aktual</p>
+<p>Underprediction: 2016 (-573,87), 2017 (-812,29), 2018 (-826), 2019 (-810,06), 2020 (-1.161,13), 2021 (-1.275,82), 2023 (-645,69)</p>
+<p>Overprediction: 2022 (+1.280,32), 2024 (+1.730,52)</p>
+<p>Prediksi di bawah aktual: <strong>7/9</strong></p>
+<p>Prediksi di atas aktual: <strong>2/9</strong></p>
+<p>Ketiga model memiliki pola yang sama dalam arah galat: tujuh prediksi di bawah aktual dan dua prediksi di atas aktual. Bias negatif pada model regresi menunjukkan kecenderungan historis tersebut. Namun, tidak berarti proyeksi 2026 pasti berada di bawah nilai aktual nantinya.</p>
+</section>
+
+<section id="abs-error" class="card full"><div class="panelhead"><h2>11. Analisis galat absolut setiap model</h2></div>
+<p>Selain arah kesalahan, perlu dilakukan pemeriksaan terhadap besarnya kesalahan pada setiap tahun.</p>
+<p><strong>Heatmap galat absolut model</strong>: Semakin kuat intensitas warna, semakin besar galat.</p>
+<table><thead><tr><th>Model</th><th>Galat absolut maksimum</th><th>Tahun</th></tr></thead><tbody>
+<tr><td>Naive Forecast</td><td>1.916,00</td><td>2024</td></tr>
+<tr><td>SMA(3)</td><td>1.473,67</td><td>2021</td></tr>
+<tr><td>Regresi Linear Tren</td><td>1.730,52</td><td>2024</td></tr>
+</tbody></table>
+<p>Temuan ini penting: meskipun regresi linear memiliki MAE dan RMSE terkecil, SMA(3) memiliki galat maksimum paling rendah pada sembilan target evaluasi. Artinya, keunggulan model dapat berbeda apabila kriteria penilaian yang digunakan berbeda.</p>
+</section>
+
+<section id="fold" class="card full"><div class="panelhead"><h2>12. Analisis model terbaik pada setiap tahun</h2></div>
+<p>Saya sangat merekomendasikan analisis ini karena memberikan pembahasan yang lebih kritis daripada sekadar menampilkan peringkat MAE.</p>
+<p><strong>Jumlah fold dengan galat absolut terkecil</strong>: Naive Forecast 5 dari 9 fold, SMA(3) 3 dari 9 fold, Regresi Linear Tren 1 dari 9 fold</p>
+<table><thead><tr><th>Tahun target</th><th>Model dengan galat absolut terkecil</th><th>Galat absolut</th></tr></thead><tbody>
+<tr><td>2016</td><td>SMA(3)</td><td>537,00</td></tr>
+<tr><td>2017</td><td>Naive Forecast</td><td>554,00</td></tr>
+<tr><td>2018</td><td>Naive Forecast</td><td>469,00</td></tr>
+<tr><td>2019</td><td>Naive Forecast</td><td>468,00</td></tr>
+<tr><td>2020</td><td>Naive Forecast</td><td>847,00</td></tr>
+<tr><td>2021</td><td>Naive Forecast</td><td>753,00</td></tr>
+<tr><td>2022</td><td>SMA(3)</td><td>1.077,67</td></tr>
+<tr><td>2023</td><td>Regresi Linear Tren</td><td>645,69</td></tr>
+<tr><td>2024</td><td>SMA(3)</td><td>1.303,33</td></tr>
+</tbody></table>
+<p><strong>Mengapa regresi linear tetap terpilih?</strong> Naive Forecast menjadi model dengan galat terkecil pada lima dari sembilan tahun. Regresi Linear Tren hanya unggul pada satu tahun. Namun, regresi linear menghasilkan MAE keseluruhan paling rendah karena pemilihan model didasarkan pada rata-rata besarnya kesalahan, bukan jumlah kemenangan pada setiap fold. Ini merupakan salah satu temuan paling menarik yang sebaiknya dimasukkan ke pembahasan BAB IV.</p>
+</section>
+
+<section id="baseline" class="card full"><div class="panelhead"><h2>13. Analisis keunggulan terhadap baseline</h2></div>
+<p>Model yang lebih kompleks harus dibandingkan dengan metode sederhana untuk mengetahui nilaiTambahnya.</p>
+<p><strong>Penurunan MAE Regresi Linear Tren terhadap Naive Forecast</strong>: # 2,48% MAE baseline</p>
+<p># 1.038,56 MAE baseline</p>
+<p># 1.012,85 MAE regresi linear</p>
+<p># 25,70 kejadian Selisih MAE</p>
+<p><strong>Rumus perbaikan relatif</strong>: $I_{MAE}= \frac{MAE_{\text{baseline}}-MAE_{\text{model}}} {MAE_{\text{baseline}}}\times100\%$</p>
+<p>Peningkatan sebesar 2,48% menunjukkan bahwa keunggulan regresi linear terhadap metode baseline relatif terbatas. Dashboard tidak boleh menyebut perbedaan tersebut signifikan secara statistik karena penelitian belum melakukan pengujian signifikansi terhadap perbedaan kinerja model.</p>
+</section>
+
+<section id="holdout" class="card full"><div class="panelhead"><h2>14. Evaluasi holdout tahun 2025</h2></div>
+<p>Holdout merupakan pemeriksaan tambahan terhadap satu observasi yang tidak digunakan dalam pemilihan model.</p>
+<p><strong>Aktual hidrometeorologi nasional tahun 2025</strong>: # 4.691 kejadian</p>
+<table><thead><tr><th>Model</th><th>Aktual</th><th>Prediksi</th><th>Galat</th><th>Galat absolut</th></tr></thead><tbody>
+<tr><td>Naive Forecast</td><td>4.691</td><td>3.449,00</td><td>−1.242,00</td><td>1.242,00</td></tr>
+<tr><td>SMA(3)</td><td>4.691</td><td>4.109,67</td><td>−581,33</td><td>581,33</td></tr>
+<tr><td><strong>Regresi Linear Tren</strong></td><td>4.691</td><td>5.012,22</td><td>+321,22</td><td><strong>321,22</strong></td></tr>
+</tbody></table>
+<p>Regresi Linear Tren menghasilkan galat absolut terkecil pada holdout 2025, dengan galat persentase absolut sekitar 6,85%. Hasil tersebut memberikan dukungan tambahan terhadap model terpilih. Namun, satu observasi holdout belum cukup untuk membuktikan kestabilan kemampuan generalisasi model. Holdout 2025 tidak boleh digunakan untuk memilih ulang model karena akan mengubah protokol evaluasi yang ditetapkan pada BAB III.</p>
+</section>
+
+<section id="refit" class="card full"><div class="panelhead"><h2>15. Pelatihan ulang model terpilih</h2></div>
+<p>Setelah proses evaluasi dan pemeriksaan holdout selesai, Regresi Linear Tren diestimasi ulang menggunakan seluruh data historis 2010–2025.</p>
+<table><thead><tr><th>Parameter</th><th>Hasil refit</th></tr></thead><tbody>
+<tr><td>Model</td><td>Regresi Linear Tren</td></tr>
+<tr><td>Tahun awal pelatihan</td><td>2010</td></tr>
+<tr><td>Tahun akhir pelatihan</td><td>2025</td></tr>
+<tr><td>Jumlah observasi</td><td>16</td></tr>
+<tr><td>Intersep</td><td>1.281,625</td></tr>
+<tr><td>Koefisien tren</td><td>243,825</td></tr>
+<tr><td>Indeks waktu</td><td>Tahun − 2010</td></tr>
+<tr><td>Indeks target 2026</td><td>16</td></tr>
+</tbody></table>
+<p><strong>Persamaan model akhir</strong>: $\hat y_t=1281{,}625+243{,}825t$</p>
+<p>Perhitungan proyeksi tahun 2026: $\hat y_{2026}=1281{,}625+243{,}825(16)$</p>
+<p>$\boxed{\hat y_{2026}=5182{,}825}$</p>
+<p>Hasil dibulatkan untuk komunikasi menjadi <strong>5.183 kejadian</strong>.</p>
+<p><strong>Koefisien tren 243,825</strong> menunjukkan bahwa garis model mengestimasi kenaikan sekitar 244 kejadian per tahun. Angka tersebut bukan kenaikan yang pasti terjadi setiap tahun dan bukan pengaruh kausal waktu terhadap bencana.</p>
+</section>
+
+<section id="projection" class="card full"><div class="panelhead"><h2>16. Visualisasi model akhir dan proyeksi 2026</h2></div>
+<p>Grafik ini harus menjadi visualisasi utama hasil akhir Forecasting.</p>
+<p><strong>Regresi Linear Tren — Proyeksi Nasional 2026</strong></p>
+<p>Historis: Grafik historis frekuensi hidrometeorologi 2010–2025</p>
+<p>Garis tren refit: Nilai hasil penyesuaian model pada data pelatihan</p>
+<p>Proyeksi 2026: # 5.183</p>
+<p>Aktual 2025: # 4.691</p>
+<p>Proyeksi sekitar <strong>10,48%</strong> lebih tinggi daripada frekuensi hidrometeorologi 2025. Ini adalah perubahan yang diestimasi model, bukan peningkatan aktual yang telah terjadi.</p>
+<p>Grafik harus membedakan tiga representasi: Observasi historis, Garis tren refit, Titik proyeksi 2026</p>
+<p>Nilai fitted pada 2010–2025 bukan hasil walk-forward. Jangan menggunakan galat fitted untuk menggantikan metrik evaluasi walk-forward karena keduanya memiliki fungsi berbeda.</p>
+</section>
+
+<section id="comparison" class="card full"><div class="panelhead"><h2>17. Perbandingan proyeksi ketiga model</h2></div>
+<p>Selain hasil model terpilih, dashboard perlu memperlihatkan alternatif estimasi dari dua model pembanding.</p>
+<p><strong>Perbandingan proyeksi frekuensi 2026</strong></p>
+<p>Regresi Linear Tren # <strong>5.183</strong> Terpilih</p>
+<p>Naive Forecast # 4.691 Pembanding</p>
+<p>SMA(3) # 4.502 Pembanding</p>
+<p><strong>Selisih antara proyeksi tertinggi dan terendah</strong>: # 681,16 kejadian</p>
+<table><thead><tr><th>Model</th><th>Proyeksi kontinu</th><th>Pembulatan</th><th>Status</th></tr></thead><tbody>
+<tr><td>Regresi Linear Tren</td><td>5.182,825</td><td>5.183</td><td>Model terpilih</td></tr>
+<tr><td>Naive Forecast</td><td>4.691,000</td><td>4.691</td><td>Pembanding</td></tr>
+<tr><td>SMA(3)</td><td>4.501,667</td><td>4.502</td><td>Pembanding</td></tr>
+</tbody></table>
+<p>Perbedaan estimasi menunjukkan bahwa hasil forecasting dipengaruhi karakteristik metode yang digunakan. Namun, nilai minimum dan maksimum ketiga model tidak boleh disajikan sebagai batas bawah dan batas atas interval prediksi.</p>
+</section>
+
+<section id="reliability" class="card full"><div class="panelhead"><h2>18. Forecast Reliability — keterbatasan peramalan</h2></div>
+<p>Ini merupakan bagian yang sangat penting secara akademik dan tidak boleh disembunyikan.</p>
+<table><thead><tr><th>Aspek</th><th>Kondisi penelitian</th></tr></thead><tbody>
+<tr><td>Ukuran data</td><td>Terbatas pada 16 observasi tahunan</td></tr>
+<tr><td>Variabel prediktor</td><td>Indeks waktu atau observasi historis</td></tr>
+<tr><td>Model eksternal</td><td>Tidak menggunakan meteorologi atau iklim</td></tr>
+<tr><td>Walk-forward</td><td>Sembilan target evaluasi</td></tr>
+<tr><td>Holdout</td><td>Satu observasi</td></tr>
+<tr><td>Interval prediksi formal</td><td>Belum dihasilkan</td></tr>
+<tr><td>Sensitivitas tahun ekstrem</td><td>Belum dilakukan</td></tr>
+<tr><td>Signifikansi perbedaan model</td><td>Belum diuji</td></tr>
+<tr><td>Evaluasi aktual 2026</td><td>Belum tersedia rekap setara</td></tr>
+<tr><td>Resolusi prediksi</td><td>Nasional dan tahunan</td></tr>
+</tbody></table>
+<p><strong>Jangan menggunakan MAE sebagai interval prediksi.</strong> Seperti berikut ini tidak tepat: Proyeksi 5.183 ± 1.013 kejadian dengan tingkat kepercayaan 95%.</p>
+<p>Yang tepat adalah menyajikan estimasi titik 5.183 kejadian dengan informasi terpisah bahwa MAE historis model adalah 1.012,85 kejadian. Besarnya galat tersebut menunjukkan bahwa proyeksi harus digunakan secara hati-hati sebagai informasi eksploratif, bukan kepastian jumlah kejadian.</p>
+</section>
+
+<section id="actual-status" class="card full"><div class="panelhead"><h2>19. Status validasi aktual tahun 2026</h2></div>
+<p>Halaman Forecasting cukup menyediakan ringkasan status aktual sebagai konteks tambahan, tanpa mencampurkannya dengan evaluasi model.</p>
+<p><strong>Status evaluasi proyeksi 2026</strong></p>
+<p>Proyeksi hidrometeorologi # 5.183</p>
+<p>Januari–Desember 2026</p>
+<p>Catatan hidrometeorologi sementara # 2.362</p>
+<p>1 Januari–12 November 2026</p>
+<p><strong>Evaluasi belum dapat dilakukan</strong>: Periode belum setara dan data aktual sementara masih berupa jumlah baris catatan sumber, bukan kejadian unik yang telah direkonsiliasi.</p>
+<p>Dashboard tidak boleh menghitung persentase akurasi 2026, persentase pencapaian proyeksi, maupun sisa jumlah bencana yang diperkirakan akan terjadi.</p>
+<p>Validasi prospektif baru dapat dilakukan ketika rekap tahunan 2026 dengan definisi, cakupan, dan unit pencatatan setara telah tersedia.</p>
+</section>
+
+<section id="insights" class="card full"><div class="panelhead"><h2>20. Forecasting Insights — temuan utama model</h2></div>
+<p>Berikut temuan yang sebaiknya dihasilkan secara otomatis dari artefak hasil penelitian.</p>
+<table><thead><tr><th>Dimensi</th><th>Temuan</th></tr></thead><tbody>
+<tr><td>Karakteristik historis</td><td>Tren jangka panjang meningkat, tetapi fluktuatif</td></tr>
+<tr><td>Model terpilih</td><td>Regresi Linear Tren</td></tr>
+<tr><td>MAE terbaik</td><td>1.012,85 kejadian</td></tr>
+<tr><td>RMSE terbaik</td><td>1.072,61 kejadian</td></tr>
+<tr><td>WAPE terbaik</td><td>26,39%</td></tr>
+<tr><td>Keunggulan terhadap baseline</td><td>Penurunan MAE 2,48%</td></tr>
+<tr><td>Model paling sering unggul per fold</td><td>Naive Forecast, lima dari sembilan fold</td></tr>
+<tr><td>Arah kesalahan</td><td>Ketiga model mengalami underprediction pada tujuh fold</td></tr>
+<tr><td>Galat maksimum regresi</td><td>1.730,52 kejadian pada 2024</td></tr>
+<tr><td>Holdout 2025</td><td>Regresi linear menghasilkan galat absolut terkecil</td></tr>
+<tr><td>Proyeksi 2026</td><td>5.183 kejadian hidrometeorologi</td></tr>
+<tr><td>Status validasi aktual</td><td>Belum dapat dievaluasi secara setara</td></tr>
+</tbody></table>
+<p>Temuan mengenai frekuensi kemenangan setiap model, arah galat, dan galat maksimum merupakan hasil analisis tambahan dari 27 prediksi walk-forward yang sudah tersedia. Temuan tersebut dapat memperkuat pembahasan BAB IV tanpa mengubah model utama.</p>
+</section>
+
+<section id="data-explorer" class="card full"><div class="panelhead"><h2>21. Forecasting Data Explorer dan ekspor</h2></div>
+<p>Seluruh hasil evaluasi sebaiknya dapat ditelusuri melalui tabel interaktif.</p>
+<table><thead><tr><th>Dataset</th><th>Informasi yang disediakan</th></tr></thead><tbody>
+<tr><td>annual_summary_2010_2025.csv</td><td>Deret historis nasional</td></tr>
+<tr><td>walk_forward_results.csv</td><td>Seluruh 27 hasil prediksi evaluasi</td></tr>
+<tr><td>model_metrics.csv</td><td>MAE, RMSE, Bias dan WAPE</td></tr>
+<tr><td>holdout_results.csv</td><td>Hasil pemeriksaan tahun 2025</td></tr>
+<tr><td>forecast_2026.csv</td><td>Proyeksi ketiga model</td></tr>
+<tr><td>model_metadata.json</td><td>Parameter dan periode refit</td></tr>
+</tbody></table>
+<p><strong>Tabel walk-forward</strong>: Atribut yang ditampilkan</p>
+<table><thead><tr><th>Atribut</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Tahun target</td><td>Tahun yang diprediksi</td></tr>
+<tr><td>Model</td><td>Metode peramalan</td></tr>
+<tr><td>Akhir periode pelatihan</td><td>Tahun terakhir yang digunakan</td></tr>
+<tr><td>Aktual</td><td>Frekuensi historis target</td></tr>
+<tr><td>Prediksi</td><td>Hasil peramalan</td></tr>
+<tr><td>Galat</td><td>Prediksi dikurangi aktual</td></tr>
+<tr><td>Galat absolut</td><td>Besaran kesalahan</td></tr>
+<tr><td>Arah galat</td><td>Underprediction atau overprediction</td></tr>
+</tbody></table>
+<p>Data dapat diunduh dalam CSV tanpa membulatkan nilai asli secara permanen. Pembulatan hanya diterapkan pada tampilan dashboard.</p>
+</section>
+
+<section id="summary" class="card full"><div class="panelhead"><h2>22. Susunan final isi Forecasting</h2></div>
+<table><thead><tr><th>No.</th><th>Komponen</th><th>Prioritas</th></tr></thead><tbody>
+<tr><td>1</td><td>Forecasting Data Scope</td><td>Wajib</td></tr>
+<tr><td>2</td><td>Forecasting KPI</td><td>Wajib</td></tr>
+<tr><td>3</td><td>Historical Target Series</td><td>Wajib</td></tr>
+<tr><td>4</td><td>Temporal Validation Scheme</td><td>Wajib</td></tr>
+<tr><td>5</td><td>Model Information</td><td>Wajib</td></tr>
+<tr><td>6</td><td>Walk-Forward Explorer</td><td>Wajib</td></tr>
+<tr><td>7</td><td>Model Performance Comparison</td><td>Wajib</td></tr>
+<tr><td>8</td><td>Evaluation Metrics Information</td><td>Wajib</td></tr>
+<tr><td>9</td><td>Actual vs Predicted</td><td>Wajib</td></tr>
+<tr><td>10</td><td>Signed Error Analysis</td><td>Wajib</td></tr>
+<tr><td>11</td><td>Absolute Error Heatmap</td><td>Wajib</td></tr>
+<tr><td>12</td><td>Model Performance per Fold</td><td>Wajib</td></tr>
+<tr><td>13</td><td>Baseline Improvement</td><td>Wajib</td></tr>
+<tr><td>14</td><td>Holdout Evaluation 2025</td><td>Wajib</td></tr>
+<tr><td>15</td><td>Final Model Refit</td><td>Wajib</td></tr>
+<tr><td>16</td><td>National Forecast 2026</td><td>Wajib</td></tr>
+<tr><td>17</td><td>Forecast Model Comparison</td><td>Wajib</td></tr>
+<tr><td>18</td><td>Forecast Reliability</td><td>Wajib</td></tr>
+<tr><td>19</td><td>Actual Validation Status</td><td>Wajib</td></tr>
+<tr><td>20</td><td>Forecasting Insights</td><td>Wajib</td></tr>
+<tr><td>21</td><td>Data Explorer & Export</td><td>Wajib</td></tr>
+</tbody></table>
+</section>
+
+<section id="visualizations" class="card full"><div class="panelhead"><h2>Visualisasi yang direkomendasikan</h2></div>
+<table><thead><tr><th>No.</th><th>Visualisasi</th><th>Fungsi analitik</th></tr></thead><tbody>
+<tr><td>1</td><td>Historical line chart</td><td>Memahami deret target</td></tr>
+<tr><td>2</td><td>Temporal validation diagram</td><td>Memahami pembagian data</td></tr>
+<tr><td>3</td><td>Walk-forward interactive chart</td><td>Mengeksplorasi setiap fold</td></tr>
+<tr><td>4</td><td>Grouped MAE–RMSE bar chart</td><td>Membandingkan kesalahan model</td></tr>
+<tr><td>5</td><td>WAPE bar chart</td><td>Membandingkan galat relatif</td></tr>
+<tr><td>6</td><td>Bias diverging bar chart</td><td>Menilai kecenderungan galat</td></tr>
+<tr><td>7</td><td>MAE–RMSE scatter plot</td><td>Membandingkan dua metrik</td></tr>
+<tr><td>8</td><td>Actual vs predicted line chart</td><td>Menilai kesesuaian prediksi</td></tr>
+<tr><td>9</td><td>Signed error chart</td><td>Menampilkan arah kesalahan</td></tr>
+<tr><td>10</td><td>Absolute error heatmap</td><td>Membandingkan galat per fold</td></tr>
+<tr><td>11</td><td>Error boxplot</td><td>Melihat distribusi sembilan galat per model</td></tr>
+<tr><td>12</td><td>Model fold winner chart</td><td>Melihat konsistensi keunggulan</td></tr>
+<tr><td>13</td><td>Holdout comparison chart</td><td>Mengevaluasi prediksi 2025</td></tr>
+<tr><td>14</td><td>Historical and fitted trend chart</td><td>Menampilkan hasil refit</td></tr>
+<tr><td>15</td><td>Final projection chart</td><td>Memperlihatkan proyeksi 2026</td></tr>
+<tr><td>16</td><td>Forecast comparison chart</td><td>Membandingkan estimasi tiga model</td></tr>
+</tbody></table>
+</section>
+
+<section id="constraints" class="card full"><div class="panelhead"><h2>Hal yang tidak boleh dimasukkan</h2></div>
+<table><thead><tr><th>Hindari</th><th>Alasan</th></tr></thead><tbody>
+<tr><td>Akurasi model 73,61%</td><td>WAPE tidak dapat langsung dikonversi menjadi akurasi</td></tr>
+<tr><td>Interval prediksi dari MAE atau RMSE</td><td>Tidak sesuai prosedur statistik</td></tr>
+<tr><td>Prediksi bencana per provinsi</td><td>Model berskala nasional</td></tr>
+<tr><td>Prediksi setiap bulan 2026</td><td>Model menggunakan resolusi tahunan</td></tr>
+<tr><td>Prediksi korban dan kerusakan</td><td>Bukan variabel target</td></tr>
+<tr><td>Klaim regresi selalu unggul</td><td>Hasil per fold menunjukkan sebaliknya</td></tr>
+<tr><td>Pemilihan model berdasarkan holdout</td><td>Mengubah protokol penelitian</td></tr>
+<tr><td>Pembagian acak data tahunan</td><td>Mengabaikan urutan temporal</td></tr>
+<tr><td>Penggunaan aktual 2026 untuk pelatihan</td><td>Tidak sesuai batas data penelitian</td></tr>
+<tr><td>Klaim sistem peringatan dini</td><td>Model tidak memprediksi lokasi dan waktu kejadian</td></tr>
+<tr><td>Klaim pola musiman</td><td>Model tahunan tidak mengestimasi seasonality bulanan</td></tr>
+<tr><td>Klaim signifikansi keunggulan model</td><td>Belum dilakukan pengujian statistik</td></tr>
+</tbody></table>
+</section>
+
+</main>
+<footer class="app-footer"><b>BencanaLens Indonesia</b><span>Analitik akademik · Sumber BNPB · Snapshot 2026 hingga 12 November</span><a href="https://data.bnpb.go.id/" target="_blank" rel="noopener">Sumber BNPB ↗</a></footer>
+
+</body></html>

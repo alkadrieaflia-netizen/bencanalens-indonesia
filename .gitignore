@@ -1,0 +1,23 @@
+﻿node_modules/
+.vercel/
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+qa_artifacts/
+*.zip
+# Research source data, audit trails, SQLite and internal working artifacts remain local.
+data/
+archive_internal/
+*_backup/
+# Candidate geometry has incomplete provenance/license and must not be deployed publicly.
+assets/provinsi_geometry_candidate.geojson
+assets/spatial-data.js
+# Generated local reports and screenshots are delivered separately.
+*.log
+# Local drafts are never published.
+assets/impact-draft.js.txt
+_encoding_*.py
+_tile_probe.cjs

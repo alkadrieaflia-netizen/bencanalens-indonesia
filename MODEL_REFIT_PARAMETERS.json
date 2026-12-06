@@ -1,0 +1,17 @@
+{
+  "model": "Regresi Linear Tren",
+  "train_start": 2010,
+  "train_end": 2025,
+  "n_train": 16,
+  "time_index_2026": 16,
+  "intercept": 1281.6250000000005,
+  "slope": 243.825,
+  "formula": "hydro_events = intercept + slope * (year - 2010)",
+  "prediction_2026_raw": 5182.825000000001,
+  "prediction_2026_rounded": 5183,
+  "canonical_inputs": [
+    "data/annual_summary_2010_2025.csv",
+    "data/hydrometeorological_timeseries.csv"
+  ],
+  "canonical_walk_forward": "data/walk_forward_results.csv"
+}

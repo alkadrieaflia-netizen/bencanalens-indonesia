@@ -1,0 +1,19 @@
+{
+  "name": "bencanalens_neo",
+  "version": "1.0.0",
+  "description": "Aplikasi web lokal dengan desain konsisten berdasarkan dua referensi HTML pengguna. Logo asli pengguna disimpan lokal. Semua grafik memakai Plotly yang dibundel, tidak memerlukan CDN. Basemap OpenStreetMap memerlukan internet; tersedia tombol plot koordinat offline. Tidak ada klaim real-time.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test:model": "node --test tests/history-model.test.cjs",
+    "test:qa": "node tests/final_qa_playwright.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

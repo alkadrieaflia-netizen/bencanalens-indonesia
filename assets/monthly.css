@@ -1,0 +1,44 @@
+/* Monthly Trends — same luminescent shell and chart language as Overview. */
+.monthly-page .overview-hero{margin-bottom:22px}
+.monthly-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.monthly-nav button{font:10px/1.6 'JetBrains Mono',monospace;padding:8px 13px;border-radius:20px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.monthly-nav button:hover{color:var(--cyan);border-color:var(--cyan)}
+.monthly-scope{display:flex;gap:10px 24px;flex-wrap:wrap;padding:10px 0 18px;color:var(--muted);font:10px/1.8 'JetBrains Mono',monospace}
+.monthly-scope b{color:var(--cyan);margin-right:5px}
+.monthly-filter-card{margin:0 0 20px}
+.monthly-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;margin-top:18px}
+.monthly-filters label{display:grid;gap:7px;font-size:11px;color:var(--muted);min-width:0}
+.monthly-filters select{width:100%;min-width:0;font-size:12px}
+.monthly-filter-summary{font:11px/1.9 'JetBrains Mono',monospace;color:var(--cyan);margin:16px 0 0}
+.monthly-kpis{margin-top:22px}
+.monthly-kpis .kpi .value{font-size:clamp(26px,2.5vw,36px);letter-spacing:-.9px}
+.monthly-split{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin:18px 0}
+.monthly-card-note{font-size:11px;line-height:1.8;color:var(--muted);margin-top:12px}
+.monthly-finding{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.monthly-finding li{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--panel2);font-size:11px;line-height:1.7;color:var(--muted)}
+.monthly-finding b{color:var(--ink)}
+.monthly-finding em{font-style:normal;color:var(--cyan)}
+.monthly-conflict-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.monthly-conflict{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.monthly-conflict .tag{font:9px 'JetBrains Mono',monospace;color:var(--amber);letter-spacing:.6px}
+.monthly-conflict strong{display:block;font:700 25px 'Space Grotesk',sans-serif;margin:8px 0 2px;color:var(--ink)}
+.monthly-conflict small{font-size:10px;line-height:1.7}
+.monthly-conflict .delta{color:var(--amber);font:10px/1.8 'JetBrains Mono',monospace}
+.monthly-audit-note{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:11px;background:var(--panel2);margin:14px 0;font-size:11px;line-height:1.8;color:var(--muted)}
+.monthly-audit-note b{color:var(--amber)}
+.monthly-upload{display:grid;gap:8px;margin-top:14px;font-size:11px;color:var(--muted)}
+.monthly-sensitivity{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center;margin-top:18px}
+.monthly-sensitivity input[type=range]{width:100%;padding:0;accent-color:var(--cyan);background:transparent;border:0}
+.monthly-sensitivity output{font:700 27px 'Space Grotesk',sans-serif;color:var(--cyan);display:block;margin-top:4px}
+.monthly-sensitivity small{font-size:10px;line-height:1.7}
+.monthly-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.monthly-answer-grid div{border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:11px;line-height:1.7;color:var(--muted);background:var(--panel2)}
+.monthly-answer-grid b{color:var(--ink);display:block;margin-bottom:3px}
+.monthly-page .chart{min-height:260px}
+.monthly-page .tablewrap{max-height:520px}
+.monthly-page .chart-source{overflow-wrap:anywhere}
+.monthly-page .panelhead{align-items:flex-start}
+.monthly-page .panelhead button{white-space:nowrap}
+.monthly-page .empty-state{margin:0;padding:22px}
+@media(max-width:1100px){.monthly-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.monthly-split{grid-template-columns:1fr}.monthly-conflict-grid{grid-template-columns:1fr}.monthly-sensitivity{grid-template-columns:1fr}}
+@media(max-width:560px){.monthly-filters{grid-template-columns:1fr}.monthly-answer-grid{grid-template-columns:1fr}.monthly-nav button{font-size:9px;padding:7px 10px}.monthly-kpis .kpi .value{font-size:27px}}
