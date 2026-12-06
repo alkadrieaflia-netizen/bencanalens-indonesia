@@ -21,3 +21,5 @@ assets/spatial-data.js
 assets/impact-draft.js.txt
 _encoding_*.py
 _tile_probe.cjs
+.vercel
+.env*

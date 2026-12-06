@@ -13,6 +13,33 @@
 .auth{display:flex;align-items:center;justify-content:center;padding:48px;position:relative;overflow:hidden}.auth:before,.auth:after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;filter:blur(70px);pointer-events:none}.auth:before{background:#27d8d122;top:-60px;right:-60px}.auth:after{background:#ff945317;bottom:16px;left:16px}.login-card{width:100%;max-width:448px;border-radius:22px;padding:36px;box-shadow:0 25px 50px -12px #040f17bf;position:relative;z-index:1}.access{display:inline-block;padding:4px 9px;border-radius:4px;background:#27d8d126;border:1px solid #27d8d14d;color:var(--teal);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}h2{font-size:28px;line-height:1.25;letter-spacing:-.7px;margin:14px 0 8px}.intro{font-size:13px;line-height:1.7;color:var(--slate);margin:0 0 28px}.field{margin-bottom:20px}.label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.label-row label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--slate)}.text-button{background:none;border:0;padding:0;color:var(--teal);font-size:11px}.text-button:hover{color:#b4f3f0;text-decoration:underline}.input-wrap{position:relative}.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.input-wrap>.icon{position:absolute;left:14px;top:14px;color:var(--slate);pointer-events:none}.input-wrap input{width:100%;border-radius:12px;background:#061825a6;border:1px solid #a8c3ce38;color:#f6fafc;padding:14px 44px;font-size:13px;outline:none;transition:.2s}.input-wrap input::placeholder{color:#a8c3ce80}.input-wrap input:focus{border-color:var(--teal);background:#061825e0;box-shadow:0 0 0 3px #27d8d140}.visibility{position:absolute;right:4px;top:4px;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:var(--slate)}.visibility:hover{color:var(--teal)}.remember{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--slate);cursor:pointer}.remember input{width:16px;height:16px;accent-color:var(--teal)}.submit{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;padding:15px 10px;border:0;border-radius:12px;background:var(--teal);color:var(--navy);font-size:12px;font-weight:800;box-shadow:0 0 25px -4px #27d8d173;transition:.2s}.submit:hover{background:#b4f3f0;box-shadow:0 0 40px -2px #27d8d159}.submit:active{transform:scale(.98)}.submit .icon{width:17px;height:17px}.register{text-align:center;font-size:11px;color:var(--slate);line-height:1.8;margin:20px 0 0}.register button{font-weight:700}.divider{display:flex;align-items:center;gap:8px;margin:28px 0 18px;color:#a8c3ceb3;font-size:10px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}.divider:before,.divider:after{content:'';height:1px;background:#27d8d133;flex:1}.divider span{border:1px solid #27d8d126;border-radius:20px;padding:3px 8px;background:#0b3040e6}.footer{text-align:center;color:var(--slate);font-size:10px;line-height:1.8}.footer-title{display:flex;align-items:center;justify-content:center;gap:6px}.footer .icon{width:16px;height:16px;color:var(--teal);flex-shrink:0}.footer p{margin:9px 0 0}.footer strong{color:#f6fafc;font-weight:500}.notice{font-size:12px;line-height:1.7;padding:12px;border:1px solid #27d8d14d;border-radius:8px;color:var(--slate);margin-top:16px}.error{color:#ffc5a3;border-color:#ff945366}
 @media(min-width:1024px) and (max-width:1250px){.status{display:none}.auth{padding:30px}.login-card{padding:28px}.hero{padding:36px}}@media(max-width:1023px){.layout{grid-template-columns:1fr}.hero{min-height:640px;border-right:0;border-bottom:1px solid #27d8d126;padding:40px}.story{padding:65px 0}h1{font-size:50px}.auth{padding:48px 24px}.login-card{max-width:480px}}@media(max-width:540px){.hero{padding:24px;min-height:610px}.status{display:none}.brand small{font-size:8px}.story{padding:45px 0}h1{font-size:37px;letter-spacing:-1.4px}.badge{font-size:9px}.metric{padding:14px}.metric-label{font-size:8px}.metric p{font-size:9px}.spark small{font-size:7px}.spark svg{width:70px}.login-card{padding:27px 23px}.auth{padding:32px 18px}h2{font-size:26px}}
 </style>
+<style data-purpose="motion-layer">
+@keyframes bl-kenburns{0%{transform:scale(1.05) translate3d(0,0,0)}100%{transform:scale(1.13) translate3d(-1.5%,-1.2%,0)}}
+@keyframes bl-fadein{from{opacity:0}to{opacity:1}}
+@keyframes bl-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bl-pulse{0%,100%{box-shadow:0 0 0 0 #27d8d166}50%{box-shadow:0 0 0 5px #27d8d100}}
+@keyframes bl-shimmer{to{background-position:300% center}}
+@keyframes bl-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(12px,-14px,0)}}
+@keyframes bl-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.landscape{animation:bl-kenburns 26s ease-in-out infinite alternate;will-change:transform}
+.brand-header{animation:bl-fadein .9s ease both}
+.story{animation:bl-rise 1s .08s cubic-bezier(.16,1,.3,1) both}
+.badge{animation:bl-rise .7s cubic-bezier(.16,1,.3,1) both}
+.badge:nth-child(1){animation-delay:.18s}
+.badge:nth-child(2){animation-delay:.3s}
+.badge:nth-child(3){animation-delay:.42s}
+h1 span{background:linear-gradient(120deg,var(--teal),#b4f3f0,var(--orange),var(--teal));background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bl-shimmer 9s linear infinite}
+.metric{animation:bl-rise 1s .3s cubic-bezier(.16,1,.3,1) both,bl-float 7s 1.4s ease-in-out infinite}
+.dot{animation:bl-pulse 2.4s ease-in-out infinite}
+.login-card{animation:bl-rise .9s .12s cubic-bezier(.16,1,.3,1) both}
+.auth:before{animation:bl-drift 14s ease-in-out infinite}
+.auth:after{animation:bl-drift 18s ease-in-out infinite reverse}
+.submit{transition:transform .2s ease,box-shadow .3s ease,background .3s ease}
+.submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px #27d8d180}
+.submit:active{transform:translateY(0) scale(.99)}
+.input-wrap input:focus{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.landscape,.brand-header,.story,.badge,h1 span,.metric,.dot,.login-card,.auth:before,.auth:after,.submit{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body><main class="layout">
 <section class="hero" aria-label="Latar Belakang Analitik dan Narasi">
@@ -49,4 +76,18 @@ document.querySelectorAll('[data-help]').forEach(button => button.addEventListen
   help.hidden = false;
 }));
 document.getElementById('err').hidden = new URLSearchParams(location.search).get('error') !== '1';
-</script></body></html>
+</script>
+<script data-purpose="sparkline-draw">
+(function(){
+  var p=document.querySelector('.spark svg path[stroke="#27d8d1"]');
+  if(!p)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){p.style.strokeDasharray='none';p.style.strokeDashoffset='0';return;}
+  p.setAttribute('pathLength','1');
+  p.style.strokeDasharray='1';
+  p.style.strokeDashoffset='1';
+  p.style.transition='stroke-dashoffset 1.6s .5s cubic-bezier(.16,1,.3,1)';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){p.style.strokeDashoffset='0';});});
+})();
+</script>
+</body></html>
