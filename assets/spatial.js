@@ -351,7 +351,7 @@ function researchSpatial() {
   plot('sp-pareto', [
     { type: 'bar', x: pareto.map(r => provName(r.name)), y: pareto.map(r => r.value), name: 'Kejadian', marker: { color: pal[0] }, hovertemplate: '%{x}<br>%{y:,} kejadian<extra></extra>' },
     { type: 'scatter', mode: 'lines+markers', x: pareto.map(r => provName(r.name)), y: paretoCum, name: 'Kumulatif %', yaxis: 'y2', line: { color: pal[1], width: 2 }, marker: { size: 5 }, hovertemplate: '%{x}<br>%{y:.2f}% kumulatif<extra></extra>' }
-  ], { margin: { l: 50, r: 45, t: 10, b: 95 }, xaxis: { tickangle: -35 }, yaxis: { title: 'Kejadian', gridcolor: theme.getPropertyValue('--line') }, yaxis2: { overlaying: 'y', side: 'right', title: 'Kumulatif (%)', range: [0, 100], gridcolor: 'transparent' }, legend: { orientation: 'h', y: 1.14 } });
+  ], { margin: { l: 50, r: 45, t: 60, b: 95 }, xaxis: { tickangle: -35 }, yaxis: { title: 'Kejadian', gridcolor: theme.getPropertyValue('--line') }, yaxis2: { overlaying: 'y', side: 'right', title: 'Kumulatif (%)', range: [0, 100], gridcolor: 'transparent' }, legend: { orientation: 'h', x: 0, xanchor: 'left', y: 1.02, yanchor: 'bottom', font: { size: 10 } } });
 
   plot('sp-leaders', [{ type: 'bar', x: leaders.map(r => r.year), y: leaders.map(r => r.events), marker: { color: leaders.map(r => r.province === 'JAWA TENGAH' ? pal[0] : pal[1]) }, text: leaders.map(r => provName(r.province)), hovertemplate: '%{x}<br>%{text}<br>%{y:,} kejadian<extra></extra>' }], { margin: { l: 50, r: 15, t: 10, b: 45 }, yaxis: { title: 'Kejadian', gridcolor: theme.getPropertyValue('--line') } });
 
@@ -363,7 +363,7 @@ function researchSpatial() {
     line: { width: 2, color: pal[i % pal.length] }, marker: { size: 6 }, connectgaps: false,
     hovertemplate: `${provName(name)}<br>%{x}<br>Peringkat: %{y}<extra></extra>`
   }));
-  plot('sp-bump', bumpTraces, { margin: { l: 50, r: 15, t: 10, b: 45 }, yaxis: { autorange: 'reversed', dtick: 1, title: 'Peringkat', gridcolor: theme.getPropertyValue('--line') }, legend: { orientation: 'h', y: 1.15 } });
+  plot('sp-bump', bumpTraces, { margin: { l: 50, r: 15, t: 10, b: 85 }, yaxis: { autorange: 'reversed', dtick: 1, title: 'Peringkat', gridcolor: theme.getPropertyValue('--line') }, legend: { orientation: 'h', x: 0, xanchor: 'left', y: -0.22, yanchor: 'top', font: { size: 10 } } });
 
   function renderHeat() {
     const mode = $('sp-heat-mode').value, sort = $('sp-heat-sort').value;
@@ -408,7 +408,7 @@ function researchSpatial() {
 
   function renderCmp() {
     const names = [$('sp-cmp-a').value, $('sp-cmp-b').value, $('sp-cmp-c').value].filter(Boolean);
-    plot('sp-cmp-trend', names.map((n, i) => line(allYears, provSeries(n).map(r => r.value), provName(n), pal[i % pal.length])), { margin: { l: 50, r: 15, t: 20, b: 45 }, yaxis: { title: 'Kejadian', gridcolor: theme.getPropertyValue('--line') }, legend: { orientation: 'h', y: 1.12 } });
+    plot('sp-cmp-trend', names.map((n, i) => line(allYears, provSeries(n).map(r => r.value), provName(n), pal[i % pal.length])), { margin: { l: 50, r: 15, t: 20, b: 85 }, yaxis: { title: 'Kejadian', gridcolor: theme.getPropertyValue('--line') }, legend: { orientation: 'h', x: 0, xanchor: 'left', y: -0.22, yanchor: 'top', font: { size: 10 } } });
     const rows = names.map(n => {
       const a = (byYearProv[2024] || []).find(r => r.province === n);
       const b = (byYearProv[2025] || []).find(r => r.province === n);
@@ -431,7 +431,7 @@ function researchSpatial() {
     type: 'bar', name: t, orientation: 'h', y: topProv2025.map(provName).reverse(),
     x: topProv2025.slice().reverse().map(p => { const r = (typeProv[p] || []).find(x => x.disaster_type === t); return r ? +(r.value || 0) : 0; }),
     marker: { color: pal[i % pal.length] }, hovertemplate: `${t}<br>%{y}<br>%{x:,} kejadian<extra></extra>`
-  })), { barmode: 'stack', margin: { l: 145, r: 20, t: 10, b: 45 }, legend: { orientation: 'h', y: 1.12 }, xaxis: { title: 'Kejadian (2025)', gridcolor: theme.getPropertyValue('--line') } });
+  })), { barmode: 'stack', margin: { l: 150, r: 15, t: 10, b: 140 }, legend: { orientation: 'h', x: 0, xanchor: 'left', y: -0.2, yanchor: 'top', font: { size: 9.5 }, itemwidth: 30, traceorder: 'normal' }, xaxis: { title: { text: 'Kejadian (2025)', standoff: 6 }, gridcolor: theme.getPropertyValue('--line') } });
 
   plot('sp-actual', [horizontal(actualProv.map(r => ({ name: provName(r.province), value: r.rows })), pal[2])], { margin: { l: 145, r: 20, t: 10, b: 45 }, xaxis: { title: 'Baris sumber', gridcolor: theme.getPropertyValue('--line') } });
 
